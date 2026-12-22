@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>申通快递面单 · 可编辑模板</title>
+<style>
+  :root{--bg:#f4f6f9;--panel:#fff;--line:#e4e8ee;--txt:#1f2733;--sub:#6b7686;--brand:#e1251b;--brand2:#ff6a00;--shadow:0 6px 24px rgba(20,35,60,.08);}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;}
+  header{background:linear-gradient(100deg,#1f2a44,#2c3e63);color:#fff;padding:16px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+  header h1{font-size:19px;margin:0;font-weight:650;}
+  header .sub{font-size:12.5px;color:#b8c4dc;margin-top:4px;}
+  header .tag{font-size:11.5px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:20px;white-space:nowrap;}
+  .wrap{max-width:1500px;margin:20px auto;padding:0 20px;display:grid;grid-template-columns:minmax(340px,380px) 1fr;gap:20px;align-items:start;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);}
+  .card .hd{padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px;font-weight:650;display:flex;align-items:center;gap:8px;}
+  .card .hd .dot{width:7px;height:7px;border-radius:50%;background:var(--brand);}
+  .form{padding:16px 18px;max-height:calc(100vh - 150px);overflow:auto;}
+  .group{margin-bottom:15px;}
+  .group .gt{font-size:12px;color:var(--sub);font-weight:650;letter-spacing:.5px;padding-bottom:6px;margin-bottom:9px;border-bottom:1px dashed var(--line);}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:9px;}
+  .row.one{grid-template-columns:1fr;}
+  label{display:block;font-size:11.5px;color:var(--sub);margin-bottom:4px;}
+  input,textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--txt);background:#fff;outline:none;transition:.15s;font-family:inherit;}
+  input:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(225,37,27,.08);}
+  textarea{resize:vertical;min-height:50px;line-height:1.45;}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;position:sticky;bottom:0;background:#fff;padding-top:10px;}
+  button.act{appearance:none;border:none;border-radius:9px;padding:10px 14px;font-size:13px;font-weight:600;cursor:pointer;transition:.15s;}
+  .btn-primary{background:linear-gradient(120deg,var(--brand),var(--brand2));color:#fff;flex:1;}
+  .btn-primary:hover{filter:brightness(1.05);}
+  .btn-ghost{background:#f1f4f8;color:#475569;}
+  .btn-ghost:hover{background:#e8edf4;}
+  .preview{padding:16px 18px;}
+  .tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap;}
+  .tools .info{font-size:12.5px;color:var(--sub);}
+  .tools .info b{color:var(--txt);}
+  .stage{background:repeating-linear-gradient(45deg,#eef1f5,#eef1f5 10px,#e9edf2 10px,#e9edf2 20px);border:1px solid var(--line);border-radius:12px;padding:26px;display:flex;justify-content:center;overflow:auto;}
+  #sheet{width:100mm;height:150mm;background:#fff;position:relative;overflow:hidden;flex:none;box-shadow:0 10px 30px rgba(15,25,45,.22);color:#000;font-family:"Microsoft YaHei","SimSun","PingFang SC",sans-serif;}
+  .e{cursor:text;border-radius:2px;}
+  .e:hover{outline:1px dashed #9ec5ff;background:rgba(158,197,255,.10);}
+  .e:focus{outline:1.5px solid #2f7bff;background:rgba(47,123,255,.08);}
+  .hint{font-size:11px;color:#94a3b8;margin-top:12px;line-height:1.6;}
+  @page{size:100mm 150mm;margin:0;}
+  @media print{
+    body{background:#fff;}header,.left,.tools,.hint{display:none !important;}
+    .wrap{display:block;margin:0;padding:0;max-width:none;}.card{border:none;box-shadow:none;}
+    .preview{padding:0;}.stage{background:none;border:none;padding:0;}
+    #sheet{box-shadow:none;margin:0;}.e:hover,.e:focus{outline:none;background:none;}
+  }
+  @media(max-width:980px){.wrap{grid-template-columns:1fr;}.form{max-height:none;}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>申通快递面单 · 可编辑模板</h1>
+    <div class="sub">按实拍面单 1:1 复刻 · 100mm × 150mm · 表单修改或直接在面单上点字编辑，实时生效</div></div>
+  <div class="tag">纯前端 · 离线可用 · 无需 PHP</div>
+</header>
+
+<div class="wrap">
+  <section class="card left">
+    <div class="hd"><span class="dot"></span>面单信息</div>
+    <div class="form">
+      <div class="group">
+        <div class="gt">运单信息</div>
+        <div class="row one"><label>运单号</label><input id="bill_code"></div>
+        <div class="row"><div><label>打印时间</label><input id="print_time"></div><div><label>第几 / 共几</label><input id="piece"></div></div>
+        <div class="row one"><label>包裹类型（如 快递包裹）</label><input id="pkg_type"></div>
+      </div>
+      <div class="group">
+        <div class="gt">分拣 / 集包</div>
+        <div class="row one"><label>分拣码（大字）</label><input id="sort_code"></div>
+        <div class="row"><div><label>目的网点标签</label><input id="site_tag"></div><div><label>目的网点名称</label><input id="site_name"></div></div>
+        <div class="row"><div><label>集包地标签</label><input id="bag_tag"></div><div><label>集包地名称</label><input id="bag_name"></div></div>
+        <div class="row one"><label>隐私号码</label><input id="privacy"></div>
+      </div>
+      <div class="group">
+        <div class="gt">收件人</div>
+        <div class="row"><div><label>姓名</label><input id="r_name"></div><div><label>电话</label><input id="r_phone"></div></div>
+        <div class="row one"><label>地址</label><textarea id="r_addr"></textarea></div>
+      </div>
+      <div class="group">
+        <div class="gt">寄件人</div>
+        <div class="row"><div><label>姓名</label><input id="s_name"></div><div><label>电话</label><input id="s_phone"></div></div>
+        <div class="row one"><label>地址</label><textarea id="s_addr"></textarea></div>
+      </div>
+      <div class="group">
+        <div class="gt">子单 / 品名</div>
+        <div class="row"><div><label>子单号（如 X708）</label><input id="sub_code"></div><div><label>品名内容</label><input id="goods"></div></div>
+      </div>
+      <div class="group">
+        <div class="gt">底部广告 / 客服</div>
+        <div class="row"><div><label>准时（左）</label><input id="ontime"></div><div><label>验视标记</label><input id="inspected"></div></div>
+        <div class="row one"><label>广告主标题</label><input id="ad_title"></div>
+        <div class="row one"><label>广告副标题</label><input id="ad_sub"></div>
+        <div class="row one"><label>客服热线</label><input id="hotline"></div>
+      </div>
+      <div class="actions">
+        <button class="act btn-primary" id="btnPrint">打印 / 另存为 PDF</button>
+        <button class="act btn-ghost" id="btnReset">恢复示例</button>
+      </div>
+      <div class="hint">提示：右侧面单上的任意文字也可直接点击修改，改完自动同步到左侧表单。</div>
+    </div>
+  </section>
+
+  <section class="card preview">
+    <div class="tools">
+      <div class="info">模板：<b>申通快递 STO</b> · 规格 <b>100 × 150 mm</b></div>
+      <div class="info">条形码 / 二维码随运单号实时生成</div>
+    </div>
+    <div class="stage"><div id="sheet"></div></div>
+    <div class="hint">二维码为装饰性图案（与实拍一致，用于演示版式）；如需真实可扫二维码，可在生成后的 HTML 里替换 qrSvg() 的输出为你的二维码图片。</div>
+  </section>
+</div>
+
+<script>
+const DEFAULT={
+  bill_code:'777301527695267', print_time:'2025/04/26 06:31:13', piece:'第1/7个',
+  pkg_type:'快递包裹', sort_code:'426-X708 G01',
+  site_tag:'烟', site_name:'时代雅居', bag_tag:'南京', bag_name:'中转包',
+  privacy:'隐私号码 19592449692转8282',
+  r_name:'张*', r_phone:'*******8282',
+  r_addr:'江苏省南京市江宁区天印大道与新亭路交叉口金宝物资调剂市场',
+  s_name:'洪*全', s_phone:'13521163845',
+  s_addr:'浙江省金华市义乌市后宅街道 星光里西区50号',
+  sub_code:'X708', goods:'F18:蓝【宇航员贴片】【1】',
+  ontime:'准时', inspected:'已验视', ad_title:'先别拆', ad_sub:'扫码必得8元',
+  hotline:'全国统一客服热线 400-889-5588　申通快递专属外呼号码：95089'
+};
+
+/* Code128 patterns */
+const C128=["212222","222122","222221","121223","121322","131222","122213","122312","132212","221213","221312","231212","112232","122132","122231","113222","123122","123221","223211","221132","221231","213212","223112","312131","311222","321122","321221","312212","322112","322211","212123","212321","232121","111323","131123","131321","112313","132113","132311","211313","231113","231311","112133","112331","132131","113123","113321","133121","313121","211331","231131","213113","213311","213131","311123","311321","331121","312113","312311","332111","314111","221411","431111","111224","111422","121124","121421","141122","141221","112214","112412","122114","122411","142112","142211","241211","221114","413111","241112","134111","111242","121142","121241","114212","124112","124211","411212","421112","421211","212141","214121","412121","111143","111341","131141","114113","114311","411113","411311","113141","114131","311141","411131","211412","211214","211232","2331112"];
+function code128(text){text=String(text||'');const vals=[104];for(let i=0;i<text.length;i++){const c=text.charCodeAt(i);vals.push((c>=32&&c<=126)?c-32:0);}let sum=104;for(let i=1;i<vals.length;i++)sum+=vals[i]*i;vals.push(sum%103);vals.push(106);let bars='',x=0;for(const v of vals){const p=C128[v]||C128[0];for(let i=0;i<p.length;i++){const w=+p[i];if(i%2===0)bars+='<rect x="'+x+'" y="0" width="'+w+'" height="10" fill="#000"/>';x+=w;}}return {bars:bars,modules:x};}
+function barcodeURI(code){const r=code128(code);const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+r.modules+' 10" preserveAspectRatio="none">'+r.bars+'</svg>';return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);}
+
+/* 装饰性二维码（含三个定位角） */
+function qrSvg(seed){
+  let s=seed||777301;function rnd(){s=(s*1103515245+12345)&0x7fffffff;return s/0x7fffffff;}
+  const N=25,cell=4,S=N*cell;let rects='';
+  const finder=(ox,oy)=>{rects+='<rect x="'+ox*cell+'" y="'+oy*cell+'" width="'+(7*cell)+'" height="'+(7*cell)+'" fill="#000"/>';rects+='<rect x="'+(ox+1)*cell+'" y="'+(oy+1)*cell+'" width="'+(5*cell)+'" height="'+(5*cell)+'" fill="#fff"/>';rects+='<rect x="'+(ox+2)*cell+'" y="'+(oy+2)*cell+'" width="'+(3*cell)+'" height="'+(3*cell)+'" fill="#000"/>';};
+  const inF=(x,y)=>(x<8&&y<8)||(x>=N-8&&y<8)||(x<8&&y>=N-8);
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){if(inF(x,y))continue;if(rnd()>0.55)rects+='<rect x="'+(x*cell)+'" y="'+(y*cell)+'" width="'+cell+'" height="'+cell+'" fill="#000"/>';}
+  finder(0,0);finder(N-7,0);finder(0,N-7);
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+S+' '+S+'">'+rects+'</svg>');
+}
+
+/* STO logo (SVG) */
+const STO='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a3c"/><stop offset="1" stop-color="#f5721f"/></linearGradient></defs><rect x="2" y="2" width="116" height="96" rx="16" fill="url(#g)"/><text x="60" y="62" font-family="Arial,sans-serif" font-size="46" font-weight="bold" fill="#fff" text-anchor="middle" font-style="italic">STO</text></svg>');
+
+/* 文本编辑辅助：data-f 绑定表单字段 */
+function E(field,style,cls){const v=(DATA[field]==null?'':DATA[field]);return '<span class="e '+(cls||'')+'" contenteditable="true" data-f="'+field+'" style="'+style+'">'+String(v).replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</span>';}
+function T(content,style){return '<div style="position:absolute;'+style+'">'+content+'</div>';}
+function HR(top,left,width){return '<div style="position:absolute;top:'+top+'mm;left:'+left+'mm;width:'+width+'mm;border-top:1px solid #222;"></div>';}
+function DR(top,left,width){return '<div style="position:absolute;top:'+top+'mm;left:'+left+'mm;width:'+width+'mm;border-top:1.5px dashed #333;"></div>';}
+
+let DATA={};
+
+function render(){
+  DATA=collect();
+  const bc=DATA.bill_code||'';
+  let s='';
+
+  /* 顶部：STO logo + 申通快递 + 运单号 */
+  s+=T('<img src="'+STO+'" style="width:13mm;height:11mm;display:block;">','top:2mm;left:2mm;');
+  s+=T('<span style="font-size:5.2mm;font-weight:800;color:#8c8c8c;letter-spacing:.3mm;">申通快递</span>','top:4mm;left:15.5mm;');
+  s+=T(E('bill_code','font-size:2.8mm;color:#222;'),'top:2.3mm;left:36mm;');
+
+  /* 右侧 快递包裹（竖排两行） */
+  s+=T('<div style="font-size:6.2mm;font-weight:800;line-height:6.6mm;color:#111;">快<br>递<br>包<br>裹</div>','top:2mm;right:2mm;');
+
+  /* 打印时间 + 第几/共几 */
+  s+=T(E('print_time','font-size:2.6mm;color:#333;')+'　'+E('piece','font-size:2.6mm;color:#333;'),'top:11mm;left:2mm;');
+
+  /* 主条码 */
+  s+=T('<img src="'+barcodeURI(bc)+'" style="width:70mm;height:17mm;display:block;">','top:15mm;left:15mm;');
+  s+=T(E('bill_code','font-size:3.2mm;font-family:Arial,sans-serif;letter-spacing:.3mm;color:#111;'),'top:32.5mm;left:15mm;width:70mm;text-align:center;');
+
+  /* 左右侧竖排运单号 */
+  s+=T('<div style="transform:rotate(90deg);transform-origin:left top;white-space:nowrap;font-size:2.6mm;font-family:Arial,sans-serif;color:#333;">*&nbsp;'+bc+'</div>','top:15mm;left:2.5mm;');
+  s+=T('<div style="transform:rotate(-90deg);transform-origin:right top;white-space:nowrap;font-size:2.6mm;font-family:Arial,sans-serif;color:#333;">'+bc+'&nbsp;*</div>','top:15mm;right:2.5mm;');
+
+  /* 分隔虚线 */
+  s+=DR(36.5,2,96);
+
+  /* 分拣码大字 */
+  s+=T(E('sort_code','font-size:8.5mm;font-weight:800;letter-spacing:.4mm;color:#111;'),'top:38mm;left:3mm;');
+
+  /* 目的网点 / 集包地（带标签框） */
+  s+=T('<span style="display:inline-block;background:#111;color:#fff;font-size:3.4mm;font-weight:700;padding:.3mm 1mm;">'+E('site_tag','color:#fff;')+'</span> '+
+       E('site_name','font-size:4.6mm;font-weight:700;color:#222;'),'top:48mm;left:3mm;');
+  s+=T('<span style="display:inline-block;border:1px solid #333;font-size:3.4mm;font-weight:700;padding:.2mm 1mm;">'+E('bag_tag','color:#222;')+'</span> '+
+       E('bag_name','font-size:4.6mm;font-weight:700;color:#222;'),'top:48mm;right:3mm;');
+
+  /* 隐私号码 */
+  s+=T(E('privacy','font-size:3.8mm;font-weight:700;color:#222;'),'top:55mm;left:3mm;');
+  s+=HR(60,2,96);
+
+  /* 收件人 */
+  s+=T('<div style="width:8mm;height:8mm;border-radius:50%;background:#111;color:#fff;font-size:4.4mm;font-weight:800;display:flex;align-items:center;justify-content:center;">收</div>','top:62mm;left:3mm;');
+  s+=T(E('r_name','font-size:4.6mm;font-weight:800;color:#111;')+'　'+E('r_phone','font-size:4.2mm;font-weight:700;color:#222;font-family:Arial,sans-serif;'),'top:62mm;left:13mm;');
+  s+=T(E('r_addr','font-size:3.4mm;font-weight:700;color:#222;line-height:4.4mm;display:block;width:84mm;'),'top:68mm;left:13mm;');
+
+  /* 寄件人 */
+  s+=T('<div style="font-size:4.6mm;font-weight:800;color:#333;">寄</div>','top:79mm;left:4mm;');
+  s+=T(E('s_name','font-size:4mm;font-weight:700;color:#222;')+'　'+E('s_phone','font-size:3.6mm;color:#333;font-family:Arial,sans-serif;'),'top:79mm;left:13mm;');
+  s+=T(E('s_addr','font-size:2.9mm;color:#333;line-height:3.8mm;display:block;width:84mm;'),'top:84mm;left:13mm;');
+
+  /* 子单区 */
+  s+=DR(91,2,96);
+  s+=T(E('sub_code','font-size:7mm;font-weight:800;color:#111;font-family:Arial,sans-serif;'),'top:93mm;left:3mm;');
+  s+=T('<img src="'+barcodeURI(bc)+'" style="width:45mm;height:11mm;display:block;">','top:92mm;right:3mm;');
+  s+=T(E('bill_code','font-size:2.8mm;font-family:Arial,sans-serif;color:#222;'),'top:103mm;right:3mm;width:45mm;text-align:center;');
+  s+=HR(107,2,96);
+
+  /* 品名 */
+  s+=T(E('goods','font-size:3.6mm;color:#222;'),'top:109mm;left:3mm;');
+
+  /* 底部：准时 / 已验视 */
+  s+=T(E('ontime','font-size:3mm;color:#222;'),'top:118mm;left:3mm;');
+  s+=T(E('inspected','font-size:3.4mm;font-weight:700;color:#222;')+'　<span style="font-family:Arial,sans-serif;font-size:3mm;">WYB</span>','top:118mm;right:3mm;');
+
+  /* 底部广告 */
+  s+=T('<div style="font-size:6.2mm;font-weight:900;color:#111;transform:rotate(-6deg);text-shadow:1px 1px 0 #fff,-1px -1px 0 #fff;">'+E('ad_title','color:#111;')+'</div>','top:123mm;left:4mm;');
+  s+=T('<div style="font-size:5mm;font-weight:900;color:#e1251b;line-height:5.6mm;">'+E('ad_sub','color:#e1251b;')+'</div>','top:131mm;left:4mm;');
+  s+=T('<img src="'+qrSvg(parseInt(bc.slice(-6))||777301)+'" style="width:20mm;height:20mm;display:block;">','top:125mm;right:3mm;');
+
+  /* 客服热线 */
+  s+=T(E('hotline','font-size:2.7mm;color:#b23b1a;font-weight:700;'),'top:146mm;left:3mm;width:94mm;');
+
+  document.getElementById('sheet').innerHTML=s;
+  bindEditable();
+}
+
+/* 面单点字编辑 -> 同步回表单并整页重绘 */
+function bindEditable(){
+  document.querySelectorAll('#sheet .e').forEach(el=>{
+    el.addEventListener('blur',()=>{
+      const f=el.dataset.f;const input=document.getElementById(f);
+      if(input)input.value=el.textContent;
+      render();
+    });
+    el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();el.blur();}});
+  });
+}
+
+const FIELDS=['bill_code','print_time','piece','pkg_type','sort_code','site_tag','site_name','bag_tag','bag_name','privacy','r_name','r_phone','r_addr','s_name','s_phone','s_addr','sub_code','goods','ontime','inspected','ad_title','ad_sub','hotline'];
+function collect(){const d={};FIELDS.forEach(k=>{const el=document.getElementById(k);d[k]=el?el.value:'';});return d;}
+function load(d){FIELDS.forEach(k=>{const el=document.getElementById(k);if(el)el.value=d[k]||'';});render();}
+FIELDS.forEach(k=>{const el=document.getElementById(k);if(el)el.addEventListener('input',render);});
+document.getElementById('btnPrint').addEventListener('click',()=>window.print());
+document.getElementById('btnReset').addEventListener('click',()=>load(DEFAULT));
+load(DEFAULT);
+</script>
+</body>
+</html>
